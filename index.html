@@ -437,7 +437,7 @@ var IMG={l:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKoAAAB+CAYAAAC02Yq7AA
 var ICN=["warn","liar","dog","flag","derail","cookie","bag","bubble","logo","bottle"];
 var EL=["gold","gold","gold","gold","gold","gold","gold","gold","gold","gold"];
 function tipH(i){return ""}
-var NAMES=["Laurens","Jonas","Anaïs","Cecile","Evelyne","Hannelore","Janne","Jelle","Kato","Laury","Mattijs","Nicholas","Robin","Thomas","Janice","Margo","Matti","Rein"];
+var NAMES=["Laurens","Jonas","Anaïs","Cecile","Evelyne","Hannelore","Janne","Jelle","Kato","Laury","Mattijs","Nicholas","Robin","Thomas","Janice","Margo","Matti","Rein","Joachim"];
 function ic(n){return '<svg class="ico" aria-hidden="true"><use href="#'+n+'"/></svg>'}
 
 (function(){
@@ -559,23 +559,24 @@ KAARTEN["Hasbulla"]={"img": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 /* KOPPEL: zet achter elke deelnemer de naam van de soulmate (zoals in KAARTEN). Leeg = geen soulmate. */
 var KOPPEL={
  "Laurens": "Shrek",
- "Jonas": "",
- "Anaïs": "",
- "Cecile": "",
- "Evelyne": "",
- "Hannelore": "",
- "Janne": "",
+ "Jonas": "Jensen Huang",
+ "Anaïs": "Ruben Van Gucht",
+ "Cecile": "Shrek",
+ "Evelyne": "Fabiow",
+ "Hannelore": "Sydney Sweeney",
+ "Janne": "Bolle Jos",
  "Jelle": "Chase",
- "Kato": "",
- "Laury": "",
- "Mattijs": "",
- "Nicholas": "",
- "Robin": "",
- "Thomas": "",
- "Janice": "",
- "Margo": "",
- "Matti": "",
- "Rein": ""
+ "Kato": "Bruine Mehdi",
+ "Laury": "Shrek",
+ "Mattijs": "Hasbulla",
+ "Nicholas": "Yüksel",
+ "Robin": "Annelies Verlinden",
+ "Thomas": "Aapje Punch",
+ "Janice": "Bolle Jos",
+ "Margo": "Sydney Sweeney",
+ "Matti": "Bruine Mehdi",
+ "Rein": "Annelies Verlinden",
+ "Joachim": "Rosse Leeuw"
 };
 var SOUL={};Object.keys(KOPPEL).forEach(function(n){if(KOPPEL[n]&&KAARTEN[KOPPEL[n]])SOUL[n]=KAARTEN[KOPPEL[n]]});
 var root=document.getElementById("soul"),story=document.getElementById("smStory"),bars=document.getElementById("smBars"),box=document.getElementById("smBox"),openBtn=document.getElementById("smOpen"),sel=document.getElementById("naam");
