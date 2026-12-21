@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:title" content="De Feng Shui Awards 2026">
-<meta property="og:description" content="Nieuwjaarsgala in Overmeer. Stuur je verhalen in vóór zondag 20 december.">
+<meta property="og:description" content="Nieuwjaarsgala in Overmeer. Stuur je verhalen in tot en met dinsdag 22 december.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Lora:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#191b17;--ink:#ece7d5;--soft:#b3ae9a;--green:#c7b27d;--wine:#e3a58f;--line:#3a3d34;--panel:#222520;--hero:#121411;--heroink:#ece7d5;--field:#1b1d19;--onacc:#222520;--wood:#c7b27d;--fire:#c7b27d;--earth:#c7b27d;--metal:#c7b27d;--water:#dcd0ac;--gold:#c7b27d;--gold2:#e6dab4;color-scheme:dark}
@@ -337,7 +337,7 @@ h2.big{font-size:clamp(2.8rem,14vw,4.4rem)}
 <section class="s s-final">
 <div class="kicker rise">Dat was het</div>
 <h2 class="big pop">Jouw beurt.</h2>
-<p class="sub rise" style="--d:.3s">Stuur je verhalen in, uiterlijk zondag 20 december.</p>
+<p class="sub rise" style="--d:.3s">Stuur je verhalen in, uiterlijk dinsdag 22 december.</p>
 <a class="cta rise" style="--d:.5s" href="#inzenden">Stuur je verhalen in</a>
 <div class="count" id="count"></div>
 <button class="again" id="again" type="button">Opnieuw bekijken</button>
@@ -352,7 +352,7 @@ h2.big{font-size:clamp(2.8rem,14vw,4.4rem)}
 <section id="inzenden">
 <div class="wrap">
 <h2>Inzenden</h2>
-<p class="lead">Alle tien de vragen en je naam zijn verplicht. Uiterlijk zondag 20 december insturen. Verklikken mag onderaan, dat veld is optioneel.</p>
+<p class="lead">Alle tien de vragen en je naam zijn verplicht. Uiterlijk dinsdag 22 december insturen. Verklikken mag onderaan, dat veld is optioneel.</p>
 <div class="meter" aria-live="polite"><svg class="mi" id="mi" viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><use href="#yys"/></svg><div><b id="ml">In balans (verdacht) · 0/10</b><span id="ms">Vul een verhaal in en kijk wat er gebeurt.</span></div></div>
 <form id="f" novalidate>
 <div><label for="naam">Je naam *</label><select id="naam" required></select></div>
@@ -500,7 +500,7 @@ var PHONE="";
 f.addEventListener("submit",function(e){
  e.preventDefault();
  var n=document.getElementById("naam").value.trim(),err=document.getElementById("err");
- if(new Date()>=new Date(2026,11,21,0,0,0)){err.textContent="Inzenden is gesloten sinds zondag 20 december.";return}
+ if(new Date()>=new Date(2026,11,23,0,0,0)){err.textContent="Inzenden is gesloten sinds dinsdag 22 december.";return}
  var miss=[],first=null;
  function chk(id,label){var el=document.getElementById(id),ok=!!el.value.trim();el.style.borderColor=ok?"":"var(--wine)";el.setAttribute("aria-invalid",ok?"false":"true");if(!ok){miss.push(label);if(!first)first=el}}
  chk("naam","je naam");
@@ -538,8 +538,8 @@ document.getElementById("copy").addEventListener("click",function(){
  function fb(){var a=document.createElement("textarea");a.value=body;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){b.textContent="Kopiëren lukte niet"}a.remove()}
  try{navigator.clipboard.writeText(body).then(ok,fb)}catch(x){fb()}
 });
-var dl=Math.ceil((new Date(2026,11,21,0,0,0)-new Date())/864e5),dn=Math.ceil((new Date(2026,11,31,0,0,0)-new Date())/864e5);
-document.getElementById("count").textContent=dl>0?"Nog "+dl+(dl===1?" dag":" dagen")+" om in te zenden (tot 20 december)":(dn>0?"Inzenden is gesloten. Nog "+dn+" dagen tot oudjaar.":"Het is zover.");
+var dl=Math.ceil((new Date(2026,11,23,0,0,0)-new Date())/864e5),dn=Math.ceil((new Date(2026,11,31,0,0,0)-new Date())/864e5);
+document.getElementById("count").textContent=dl>0?"Nog "+dl+(dl===1?" dag":" dagen")+" om in te zenden (tot 22 december)":(dn>0?"Inzenden is gesloten. Nog "+dn+" dagen tot oudjaar.":"Het is zover.");
 
 document.getElementById("cats").addEventListener("click",function(e){var b=e.target.closest(".tipb");if(!b)return;var p=b.nextElementSibling,open=p.hidden;p.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false")});
 var yyb=document.getElementById("yyb"),yye=yyb.firstElementChild,chi=document.getElementById("chi"),ci=-1,rot=-9;
@@ -654,10 +654,10 @@ q();
 </script>
 <script>
 (function(){
-if(new Date()<new Date(2026,11,21,0,0,0))return;
+if(new Date()<new Date(2026,11,23,0,0,0))return;
 var f=document.getElementById("f");if(!f)return;
 [].forEach.call(f.querySelectorAll("input,select,textarea,button"),function(e){e.disabled=true});
-var er=document.getElementById("err");if(er)er.textContent="Inzenden is gesloten sinds zondag 20 december.";
+var er=document.getElementById("err");if(er)er.textContent="Inzenden is gesloten sinds dinsdag 22 december.";
 f.style.opacity=".55";
 })();
 </script>
