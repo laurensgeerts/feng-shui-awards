@@ -354,6 +354,20 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline
 .cq{margin:6px 0 0;max-width:30rem;font-style:italic;font-size:1.05rem;line-height:1.5;color:var(--ink);white-space:pre-line;border-left:2px solid var(--gold);padding:2px 0 2px 14px;text-align:left}
 .vo.big-opt{padding:20px 12px 20px 54px;font-size:1.15rem}.vo.big-opt strong{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:1.5rem}
 .vo.big-opt:before{top:50%;transform:translateY(-50%)}
+
+#live[hidden]{display:none}
+#live{min-height:100svh;background:#11130f;color:var(--ink);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.lv{width:100%;max-width:760px;text-align:center}
+.lv h1{font:800 clamp(2rem,7vw,3.4rem)/1.1 'Playfair Display',Georgia,serif;margin:6px 0 10px;color:var(--gold2)}
+.lwin{font-size:clamp(1.1rem,4vw,1.6rem);margin:0 0 22px;color:var(--ink)}
+.lr{display:grid;grid-template-columns:minmax(78px,170px) 1fr 54px;gap:12px;align-items:center;margin:12px 0}
+.ln{text-align:left;font:700 clamp(1.1rem,4.2vw,1.8rem) 'Playfair Display',Georgia,serif}
+.lb{height:34px;background:#1b1d19;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.lb i{display:block;height:100%;background:#8f7d4f;transition:width .6s ease}
+.lr.lead .lb i{background:var(--gold)}.lr.lead .ln{color:var(--gold2)}
+.lc{font:800 clamp(1.4rem,5vw,2.2rem) 'Playfair Display',Georgia,serif;text-align:right}
+.ltot{margin:22px 0 4px;color:var(--soft)}.lwait{margin:4px 0;color:var(--soft);font-size:.9rem}
+.lst{margin:18px 0 0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}.lst.ok{color:var(--gold)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="dog" viewBox="0 0 64 64"><path d="M14 18c-6 2-9 12-6 22 8-2 11-8 12-14z" fill="currentColor" opacity=".7"/><path d="M50 18c6 2 9 12 6 22-8-2-11-8-12-14z" fill="currentColor" opacity=".7"/><ellipse cx="32" cy="34" rx="18" ry="20" fill="currentColor"/><ellipse cx="32" cy="43" rx="9" ry="7" fill="var(--bg)"/><ellipse cx="32" cy="39" rx="4" ry="3" fill="#111"/><circle cx="24" cy="28" r="2.6" fill="var(--bg)"/><circle cx="40" cy="28" r="2.6" fill="var(--bg)"/></symbol>
@@ -396,6 +410,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline
 <button class="skip" id="skip" type="button">Naar het stemmen</button>
 <button class="nav prev" id="prev" type="button" aria-label="Vorige">‹</button><button class="nav next" id="next" type="button" aria-label="Volgende">›</button>
 </header>
+<main id="live" hidden><div class="lv"><div class="kicker">Live uitslag</div><h1>De Slechtste Smoes</h1><p id="lwin" class="lwin"></p><div id="lbars"></div><p id="ltot" class="ltot"></p><p id="lwait" class="lwait"></p><p id="lst" class="lst">Verbinden…</p></div></main>
 <script>
 var DATA={"c": [{"n": "Evelyne", "t": "\"Ik kan effe niet antwoorden, ik zit in een call\"\n(De call: een overleg met de paskamer van Zara)"}, {"n": "Jelle", "t": "Ik kan vanavond niet, want ik heb tweedegraads brandwonden aan mijn vingers door een warmwaterkruik."}, {"n": "Matti", "t": "\"Onze hond zit alleen thuis\"\n\nDie doet ni liever als thuis rondhangen."}], "n": ["Laurens", "Jonas", "Anaïs", "Cecile", "Evelyne", "Hannelore", "Janne", "Jelle", "Kato", "Laury", "Mattijs", "Nicholas", "Robin", "Thomas", "Janice", "Margo", "Matti", "Rein"]};var INTRO=null;
 (function(){
@@ -446,13 +461,37 @@ yyb.addEventListener("click",function(){ci=(ci+1)%CH.length;chi.textContent=CH[c
 var sel=$("me"),nn=$("nnext");
 sel.onchange=function(){me=sel.value;nn.disabled=!me;$("nst").textContent=me&&lsGet("fx_fin_"+me)?"Je hebt al gestemd. Stem je opnieuw, dan telt je laatste stem.":"";paint()};
 nn.onclick=function(){if(me)go(idx+1)};$("vprev").onclick=function(){go(idx-1)};
+var TOPIC="fsa26-finale-smoes-k7q3x9v2m",NTFY="https://ntfy.sh/"+TOPIC;
+function pub(n,v){return fetch(NTFY,{method:"POST",body:JSON.stringify({n:n,v:v})}).then(function(r){return r.ok}).catch(function(){return false})}
 $("vgo").onclick=function(){
  var msg="Feng Shui Awards 2026, finale De Slechtste Smoes\nStem van "+me+": "+pick,b=$("vgo");b.disabled=true;b.textContent="Bezig…";$("vst").textContent="";
+ var live=pub(me,pick);
  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:"0f2f4481-d7ea-4513-95bd-ac1f3db23f8a",subject:"Feng Shui Awards 2026 - finale smoes - "+me+" -> "+pick,from_name:"Feng Shui Awards",name:me,message:msg,botcheck:""})})
  .then(function(r){return r.json().then(function(j){return r.ok&&j.success})}).catch(function(){return false})
- .then(function(ok){if(ok){sent=true;lsSet("fx_fin_"+me,pick);$("vt").textContent="Bedankt voor je stem!";$("vs").textContent="Je koos "+pick+", "+me+". De winnaar volgt zo meteen op het podium.";$("vl").style.display="none";$("vf").style.display="none";$("fb").style.display="none";story.classList.add("party");paint()}
+ .then(function(ok){return live.then(function(l){return ok||l})}).then(function(ok){if(ok){sent=true;lsSet("fx_fin_"+me,pick);$("vt").textContent="Bedankt voor je stem!";$("vs").textContent="Je koos "+pick+", "+me+". De winnaar volgt zo meteen op het podium.";$("vl").style.display="none";$("vf").style.display="none";$("fb").style.display="none";story.classList.add("party");paint()}
   else{b.disabled=false;b.textContent="Verstuur mijn stem";$("ft").value=msg;$("fb").style.display="block";$("vst").textContent="Het versturen is niet gelukt. Kopieer de tekst hieronder."}})};
 if(location.hostname.indexOf("github.io")<0)$("pvn").style.display="block";
+
+var votes={},LV=$("live");
+function lrender(){var cnt={},tot=0;C.forEach(function(c){cnt[c.n]=0});Object.keys(votes).forEach(function(n){cnt[votes[n].v]++;tot++});
+ var max=Math.max.apply(null,C.map(function(c){return cnt[c.n]})),leaders=C.filter(function(c){return cnt[c.n]===max&&max>0});
+ $("lbars").innerHTML="";C.forEach(function(c){var r=document.createElement("div");r.className="lr"+(leaders.indexOf(c)>=0?" lead":"");
+  var nm=document.createElement("div");nm.className="ln";nm.textContent=c.n;var bar=document.createElement("div");bar.className="lb";var i=document.createElement("i");i.style.width=(tot?cnt[c.n]/Math.max(tot,1)*100:0)+"%";bar.appendChild(i);var ct=document.createElement("div");ct.className="lc";ct.textContent=cnt[c.n];r.appendChild(nm);r.appendChild(bar);r.appendChild(ct);$("lbars").appendChild(r)});
+ $("ltot").textContent=tot+" van "+NM.length+" gestemd";
+ $("lwin").textContent=!tot?"Wachten op de eerste stem…":leaders.length>1?"Gelijkstand: "+leaders.map(function(c){return c.n}).join(" en "):"Aan de leiding: "+leaders[0].n;
+ var wait=NM.filter(function(n){return !votes[n]});$("lwait").textContent=wait.length?"Nog niet gestemd: "+wait.join(", "):"Iedereen heeft gestemd."}
+function lstart(){story.style.display="none";LV.hidden=false;document.title="Live uitslag - De Slechtste Smoes";lrender();
+ var names=C.map(function(c){return c.n});
+ function conn(){var es=new EventSource(NTFY+"/sse?since=all");
+  es.onopen=function(){$("lst").textContent="Live verbonden";$("lst").className="ok"};
+  es.onerror=function(){$("lst").textContent="Verbinding weg, probeert opnieuw…";$("lst").className=""};
+  es.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(x){return}if(!m||m.event!=="message")return;var v;try{v=JSON.parse(m.message)}catch(x){return}
+   if(!v||NM.indexOf(v.n)<0||names.indexOf(v.v)<0||v.n===v.v)return;
+   if(votes[v.n]&&votes[v.n].t>m.time)return;votes[v.n]={v:v.v,t:m.time};lrender()}}
+ if(window.EventSource)conn();else $("lst").textContent="Deze browser kan niet live meekijken"}
+if(location.hash==="#uitslag")lstart();
+window.addEventListener("hashchange",function(){if(location.hash==="#uitslag")lstart();else location.reload()});
+window.__votes=votes;window.__lrender=lrender;
 paint();go(0);window.__go=go;window.__list=list;
 })();
 
