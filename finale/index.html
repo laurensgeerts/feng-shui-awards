@@ -461,8 +461,8 @@ yyb.addEventListener("click",function(){ci=(ci+1)%CH.length;chi.textContent=CH[c
 var sel=$("me"),nn=$("nnext");
 sel.onchange=function(){me=sel.value;nn.disabled=!me;$("nst").textContent=me&&lsGet("fx_fin_"+me)?"Je hebt al gestemd. Stem je opnieuw, dan telt je laatste stem.":"";paint()};
 nn.onclick=function(){if(me)go(idx+1)};$("vprev").onclick=function(){go(idx-1)};
-var TOPIC="fsa26-finale-smoes-k7q3x9v2m",NTFY="https://ntfy.sh/"+TOPIC;
-function pub(n,v){return fetch(NTFY,{method:"POST",body:JSON.stringify({n:n,v:v})}).then(function(r){return r.ok}).catch(function(){return false})}
+var TOPIC="fsa26-finale-smoes-k7q3x9v2m",SERVERS=["https://ntfy.envs.net/","https://ntfy.sh/"];
+function pub(n,v){var body=JSON.stringify({n:n,v:v});return Promise.all(SERVERS.map(function(s){return fetch(s+TOPIC,{method:"POST",body:body}).then(function(r){return r.ok}).catch(function(){return false})})).then(function(a){return a.some(Boolean)})}
 $("vgo").onclick=function(){
  var msg="Feng Shui Awards 2026, finale De Slechtste Smoes\nStem van "+me+": "+pick,b=$("vgo");b.disabled=true;b.textContent="Bezig…";$("vst").textContent="";
  var live=pub(me,pick);
@@ -482,13 +482,15 @@ function lrender(){var cnt={},tot=0;C.forEach(function(c){cnt[c.n]=0});Object.ke
  var wait=NM.filter(function(n){return !votes[n]});$("lwait").textContent=wait.length?"Nog niet gestemd: "+wait.join(", "):"Iedereen heeft gestemd."}
 function lstart(){story.style.display="none";LV.hidden=false;document.title="Live uitslag - De Slechtste Smoes";lrender();
  var names=C.map(function(c){return c.n});
- function conn(){var es=new EventSource(NTFY+"/sse?since=all");
-  es.onopen=function(){$("lst").textContent="Live verbonden";$("lst").className="ok"};
-  es.onerror=function(){$("lst").textContent="Verbinding weg, probeert opnieuw…";$("lst").className=""};
-  es.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(x){return}if(!m||m.event!=="message")return;var v;try{v=JSON.parse(m.message)}catch(x){return}
-   if(!v||NM.indexOf(v.n)<0||names.indexOf(v.v)<0||v.n===v.v)return;
-   if(votes[v.n]&&votes[v.n].t>m.time)return;votes[v.n]={v:v.v,t:m.time};lrender()}}
- if(window.EventSource)conn();else $("lst").textContent="Deze browser kan niet live meekijken"}
+ var okS={};function stat(){var up=SERVERS.filter(function(s){return okS[s]}).length;$("lst").textContent=up?"Live verbonden ("+up+" van "+SERVERS.length+")":"Verbinding weg, probeert opnieuw…";$("lst").className=up?"ok":""}
+ function handle(raw,e){var m;try{m=JSON.parse(raw)}catch(x){return}if(!m||m.event!=="message")return;var v;try{v=JSON.parse(m.message)}catch(x){return}
+  if(!v||NM.indexOf(v.n)<0||names.indexOf(v.v)<0||v.n===v.v)return;
+  if(votes[v.n]&&votes[v.n].t>m.time)return;if(votes[v.n]&&votes[v.n].t===m.time&&votes[v.n].v===v.v)return;votes[v.n]={v:v.v,t:m.time};lrender()}
+ SERVERS.forEach(function(s){
+  if(window.EventSource){var es=new EventSource(s+TOPIC+"/sse?since=all");es.onopen=function(){okS[s]=true;stat()};es.onerror=function(){okS[s]=false;stat()};es.onmessage=function(e){handle(e.data)}}
+  function poll(){fetch(s+TOPIC+"/json?poll=1&since=all").then(function(r){return r.text()}).then(function(t){okS[s]=true;t.split("\n").forEach(function(l){if(l)handle(l)});stat()}).catch(function(){okS[s]=false;stat()})}
+  poll();setInterval(poll,4000)});
+ stat()}
 if(location.hash==="#uitslag")lstart();
 window.addEventListener("hashchange",function(){if(location.hash==="#uitslag")lstart();else location.reload()});
 window.__votes=votes;window.__lrender=lrender;
